@@ -1,0 +1,27 @@
+{
+  "name": "Shamet Hawa Cafe",
+  "slug": "shamet-hawa-cafe",
+  "category": "restaurant",
+  "presence_type": "fb_only",
+  "pitch_type": "site",
+  "phone": "+962 6 592 9029",
+  "whatsapp": "96265929029",
+  "whatsapp_link": "https://wa.me/96265929029",
+  "address": "Al Kurdi Complex, Arjan St 4, Amman, Jordan",
+  "hours": "Monday: 9:00 AM – 12:30 AM | Tuesday: 9:00 AM – 12:30 AM | Wednesday: 9:00 AM – 12:30 AM | Thursday: 9:00 AM – 1:00 AM | Friday: 9:30 AM – 12:30 AM | Saturday: 9:00 AM – 12:30 AM | Sunday: 9:00 AM – 12:30 AM",
+  "maps_url": "https://maps.google.com/?cid=6384826571896414438&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+  "map_embed": "https://maps.google.com/maps?q=31.939203000000003,35.875688&z=17&hl=ar&output=embed",
+  "lat": "31.939203000000003",
+  "lng": "35.875688",
+  "scout_notes": "rating 4.1; 5 photos; via Places 2026-07-04",
+  "assets": [
+    "photo-1.jpg",
+    "photo-2.jpg",
+    "photo-3.jpg",
+    "photo-4.jpg",
+    "photo-5.jpg"
+  ],
+  "repo": "demo-shamet-hawa-cafe",
+  "demo_url": "https://aro-software.github.io/demo-shamet-hawa-cafe/",
+  "footer": "Demo by ARO Solutions"
+}

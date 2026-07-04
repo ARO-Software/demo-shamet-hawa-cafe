@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>شمّة هوا · مقهى ومطعم في عمّان</title>
+<meta name="description" content="شمّة هوا — مقهى ومطعم في عمّان. نَفَسٌ من الهواء الطلق، قهوة مختصّة، فطور، وأجواء هادئة. عنوان كل طلعة." />
+<meta property="og:title" content="شمّة هوا · Shamet Hawa" />
+<meta property="og:description" content="نَفَسٌ من الهواء في قلب عمّان — قهوة، فطور، وأجواء هادئة." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --mist:#F2F6F5;
+    --mist-2:#E7EFEE;
+    --sky:#CFE3E6;
+    --sage:#9FB8A6;
+    --breeze:#6F9CA1;
+    --breeze-deep:#4E7C82;
+    --ink:#1F3A4D;
+    --ink-soft:#3C566A;
+    --gold:#C1A24E;
+    --cloud:#FFFFFF;
+    --line:rgba(31,58,77,.12);
+    --shadow:0 18px 50px -22px rgba(31,58,77,.35);
+    --radius:22px;
+    --maxw:1120px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Tajawal",system-ui,sans-serif;
+    background:var(--mist);
+    color:var(--ink);
+    line-height:1.75;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Reem Kufi",serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,6vw,56px)}
+
+  /* ---------- eyebrow / latin accents ---------- */
+  .eyebrow{
+    font-family:"Cormorant",serif;
+    font-style:italic;
+    font-size:clamp(1rem,3.6vw,1.25rem);
+    letter-spacing:.06em;
+    color:var(--breeze-deep);
+    display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block;opacity:.8}
+
+  /* ---------- breeze divider (signature) ---------- */
+  .breeze-rule{display:block;width:100%;height:26px;color:var(--sage);opacity:.7}
+  .breeze-rule path{fill:none;stroke:currentColor;stroke-width:1.4}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed;inset-block-start:0;inset-inline:0;z-index:60;
+    padding:18px 0;
+    transition:padding .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s var(--ease);
+  }
+  .site-header.condensed{
+    padding:9px 0;
+    background:rgba(242,246,245,.82);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    backdrop-filter:saturate(140%) blur(14px);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+
+  /* logotype */
+  .logo{display:flex;flex-direction:column;line-height:1;gap:2px}
+  .logo .mark{
+    font-family:"Reem Kufi",serif;font-weight:700;
+    font-size:clamp(1.5rem,6vw,1.9rem);
+    color:var(--ink);letter-spacing:.02em;
+  }
+  .logo .mark .dot{color:var(--gold)}
+  .logo .sub{
+    font-family:"Cormorant",serif;font-style:italic;
+    font-size:.82rem;letter-spacing:.34em;
+    color:var(--breeze-deep);text-transform:uppercase;
+    padding-inline-start:.15em;
+  }
+
+  .nav{display:none;gap:30px;align-items:center}
+  .nav a{
+    font-size:.98rem;color:var(--ink-soft);position:relative;padding:6px 0;
+    transition:color .3s var(--ease);
+  }
+  .nav a::after{
+    content:"";position:absolute;inset-block-end:0;inset-inline-start:0;
+    width:0;height:1.5px;background:var(--breeze);transition:width .35s var(--ease);
+  }
+  .nav a:hover{color:var(--ink)}
+  .nav a:hover::after{width:100%}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+    min-height:48px;padding:0 26px;border-radius:999px;
+    font-family:"Tajawal",sans-serif;font-weight:500;font-size:1rem;
+    cursor:pointer;border:1px solid transparent;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease),color .3s var(--ease);
+    will-change:transform;
+  }
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 10px 26px -12px rgba(31,58,77,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(31,58,77,.8);background:#16303f}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.5)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--breeze);background:#fff}
+  .btn-wa{background:#20603d;color:#fff;box-shadow:0 12px 28px -12px rgba(32,96,61,.75)}
+  .btn-wa:hover{transform:translateY(-2px);background:#1a5133;box-shadow:0 18px 36px -12px rgba(32,96,61,.85)}
+  .header-cta{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    padding-block:120px 60px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(120% 90% at 80% 0%, #fbfdfd 0%, var(--mist) 42%, var(--mist-2) 100%);
+  }
+  /* drifting breeze layers — the signature ambient motion */
+  .breeze-layer{position:absolute;z-index:-1;border-radius:50%;filter:blur(48px);opacity:.55;will-change:transform}
+  .breeze-a{width:60vw;height:60vw;max-width:640px;max-height:640px;inset-block-start:-12%;inset-inline-start:-14%;
+    background:radial-gradient(circle at 40% 40%, var(--sky), transparent 68%);animation:drift1 26s var(--ease) infinite}
+  .breeze-b{width:52vw;height:52vw;max-width:560px;max-height:560px;inset-block-end:-16%;inset-inline-end:-10%;
+    background:radial-gradient(circle at 50% 50%, var(--sage), transparent 66%);opacity:.45;animation:drift2 32s var(--ease) infinite}
+  .breeze-c{width:40vw;height:40vw;max-width:420px;max-height:420px;inset-block-start:32%;inset-inline-end:22%;
+    background:radial-gradient(circle at 50% 50%, rgba(193,162,78,.5), transparent 70%);opacity:.28;animation:drift3 38s var(--ease) infinite}
+
+  @keyframes drift1{50%{transform:translate3d(8%,6%,0) scale(1.12)}}
+  @keyframes drift2{50%{transform:translate3d(-7%,-5%,0) scale(1.14)}}
+  @keyframes drift3{50%{transform:translate3d(-6%,8%,0) scale(1.1)}}
+
+  .hero-inner{position:relative;z-index:2}
+  .hero .eyebrow{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) .15s forwards}
+  .hero-title{
+    font-size:clamp(4.2rem,26vw,12rem);
+    font-weight:700;color:var(--ink);margin-block:.12em .04em;
+    letter-spacing:-.02em;line-height:.92;
+    opacity:0;transform:translateY(22px);animation:rise 1.1s var(--ease) .28s forwards;
+  }
+  .hero-title .dot{color:var(--gold)}
+  .hero-latin{
+    font-family:"Cormorant",serif;font-style:italic;
+    font-size:clamp(1.5rem,7vw,2.6rem);color:var(--breeze-deep);
+    letter-spacing:.16em;font-weight:500;
+    opacity:0;transform:translateY(18px);animation:rise 1.1s var(--ease) .42s forwards;
+  }
+  .hero-tag{
+    max-width:34ch;margin-block:26px 0;font-size:clamp(1.08rem,4.4vw,1.3rem);
+    color:var(--ink-soft);font-weight:300;
+    opacity:0;transform:translateY(18px);animation:rise 1.1s var(--ease) .56s forwards;
+  }
+  .hero-slogan{
+    display:inline-block;margin-block-start:14px;font-family:"Reem Kufi",serif;
+    font-size:clamp(1.15rem,4.6vw,1.45rem);color:var(--breeze-deep);font-weight:500;
+    opacity:0;transform:translateY(16px);animation:rise 1.1s var(--ease) .66s forwards;
+  }
+  .hero-slogan::before{content:"«";color:var(--gold);margin-inline-end:.15em}
+  .hero-slogan::after{content:"»";color:var(--gold);margin-inline-start:.15em}
+  .hero-cta{
+    display:flex;flex-wrap:wrap;gap:14px;margin-block-start:36px;
+    opacity:0;transform:translateY(16px);animation:rise 1.1s var(--ease) .8s forwards;
+  }
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  .scroll-hint{
+    position:absolute;inset-block-end:26px;inset-inline-start:50%;transform:translateX(50%);
+    font-family:"Cormorant",serif;font-style:italic;font-size:.9rem;letter-spacing:.2em;
+    color:var(--breeze-deep);opacity:.75;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint span{width:1px;height:34px;background:linear-gradient(var(--breeze),transparent);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+  /* ---------- section base ---------- */
+  section{position:relative}
+  .band{padding-block:clamp(64px,11vw,120px)}
+  .sec-head{margin-block-end:clamp(30px,6vw,54px);max-width:56ch}
+  .sec-head h2{font-size:clamp(2.1rem,9vw,3.4rem);color:var(--ink);margin-block:.28em .2em}
+  .sec-head p{color:var(--ink-soft);font-weight:300;font-size:clamp(1.02rem,4vw,1.15rem)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.09s}
+  .reveal.d2{transition-delay:.18s}
+  .reveal.d3{transition-delay:.27s}
+
+  /* ---------- about ---------- */
+  .about{background:linear-gradient(180deg,var(--mist) 0%, #fff 100%)}
+  .about-grid{display:grid;gap:34px;align-items:center}
+  .about-copy p{color:var(--ink-soft);font-weight:300;font-size:clamp(1.05rem,4.2vw,1.18rem);margin-block-start:1em}
+  .about-copy p:first-child{margin-block-start:0}
+  .about-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .about-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(31,58,77,.14))}
+  .about-badge{
+    position:absolute;inset-block-end:16px;inset-inline-start:16px;z-index:2;
+    background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    padding:10px 18px;border-radius:999px;font-family:"Reem Kufi",serif;font-size:.95rem;color:var(--ink);
+    box-shadow:0 8px 20px -12px rgba(31,58,77,.5);
+  }
+  .stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-block-start:30px}
+  .stat b{display:block;font-family:"Reem Kufi",serif;font-size:clamp(1.7rem,7vw,2.2rem);color:var(--breeze-deep);line-height:1}
+  .stat span{font-size:.9rem;color:var(--ink-soft);font-weight:300}
+
+  /* ---------- menu ---------- */
+  .menu{background:#fff}
+  .menu-grid{display:grid;gap:38px}
+  .menu-cat h3{
+    font-size:clamp(1.5rem,6vw,1.9rem);color:var(--ink);
+    display:flex;align-items:baseline;gap:.5em;padding-block-end:14px;
+    border-block-end:1px solid var(--line);margin-block-end:8px;
+  }
+  .menu-cat h3 .lat{font-family:"Cormorant",serif;font-style:italic;font-size:.62em;color:var(--breeze);letter-spacing:.08em;font-weight:500}
+  .menu-item{
+    display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 12px;
+    padding-block:13px;border-block-end:1px dashed rgba(31,58,77,.1);
+  }
+  .menu-item:last-child{border-block-end:none}
+  .mi-name{font-weight:500;font-size:1.06rem;color:var(--ink)}
+  .mi-desc{grid-column:1 / -1;font-size:.9rem;color:var(--ink-soft);font-weight:300;margin-block-start:-4px}
+  .mi-price{font-family:"Reem Kufi",serif;font-weight:500;color:var(--breeze-deep);white-space:nowrap;font-size:1.02rem}
+  .mi-price::after{content:" د.أ";font-size:.72em;color:var(--gold);font-weight:400}
+  .menu-note{margin-block-start:30px;font-size:.86rem;color:var(--ink-soft);font-weight:300;text-align:center;opacity:.85}
+
+  /* ---------- gallery ---------- */
+  .gallery{background:linear-gradient(180deg,#fff,var(--mist))}
+  .gal-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .gal-item{
+    position:relative;overflow:hidden;border-radius:18px;box-shadow:var(--shadow);
+  }
+  .gal-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform 1.1s var(--ease);will-change:transform;
+  }
+  .gal-item:hover img,.gal-item:focus-within img{transform:scale(1.07)}
+  .gal-item.tall img{aspect-ratio:3/4}
+  .gal-item.wide img{aspect-ratio:16/10}
+  .gal-item.sq img{aspect-ratio:1/1}
+  .gal-cap{
+    position:absolute;inset-block-end:0;inset-inline:0;
+    padding:22px 16px 14px;color:#fff;
+    font-family:"Reem Kufi",serif;font-size:1rem;
+    background:linear-gradient(transparent,rgba(20,40,52,.72));
+    opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease);
+  }
+  .gal-item:hover .gal-cap,.gal-item:focus-within .gal-cap{opacity:1;transform:none}
+
+  /* ---------- hours + map ---------- */
+  .visit{background:var(--ink);color:#eaf1f0}
+  .visit .sec-head h2{color:#fff}
+  .visit .sec-head p{color:#b9cdd2}
+  .visit .breeze-rule{color:rgba(159,184,166,.5)}
+  .visit-grid{display:grid;gap:30px}
+  .hours-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:clamp(22px,5vw,34px)}
+  .hours-card h3{color:#fff;font-size:1.4rem;margin-block-end:6px}
+  .hours-line{display:flex;justify-content:space-between;gap:14px;padding-block:11px;border-block-end:1px solid rgba(255,255,255,.1);font-size:1rem}
+  .hours-line:last-of-type{border-block-end:none}
+  .hours-line span:first-child{color:#cdddde}
+  .hours-line span:last-child{color:#fff;font-family:"Reem Kufi",serif;font-weight:400}
+  .hours-badge{display:inline-flex;align-items:center;gap:.5em;margin-block-end:18px;
+    background:rgba(159,184,166,.16);color:#c6ddc9;border:1px solid rgba(159,184,166,.35);
+    padding:6px 14px;border-radius:999px;font-size:.86rem}
+  .hours-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fd39a;box-shadow:0 0 0 0 rgba(127,211,154,.6);animation:live 2.2s var(--ease) infinite}
+  @keyframes live{0%{box-shadow:0 0 0 0 rgba(127,211,154,.55)}70%{box-shadow:0 0 0 9px rgba(127,211,154,0)}100%{box-shadow:0 0 0 0 rgba(127,211,154,0)}}
+  .addr{margin-block-start:20px;color:#cdddde;font-weight:300;line-height:1.7}
+  .map-wrap{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.12)}
+  .map-wrap iframe{width:100%;height:340px;border:0;display:block;filter:grayscale(.15)}
+  .map-actions{margin-block-start:16px}
+
+  /* ---------- contact ---------- */
+  .contact{background:linear-gradient(180deg,var(--mist),#fff);text-align:center}
+  .contact-card{
+    max-width:680px;margin-inline:auto;background:#fff;border:1px solid var(--line);
+    border-radius:calc(var(--radius) + 6px);padding:clamp(34px,8vw,64px);box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .contact-card::before{content:"";position:absolute;inset-block-start:-40%;inset-inline-start:-20%;width:70%;height:120%;
+    background:radial-gradient(circle,var(--sky),transparent 68%);opacity:.5;z-index:0}
+  .contact-card > *{position:relative;z-index:1}
+  .contact-card h2{font-size:clamp(2rem,8vw,3rem);margin-block:.2em .1em}
+  .contact-card p{color:var(--ink-soft);font-weight:300;font-size:clamp(1.02rem,4vw,1.15rem);max-width:40ch;margin-inline:auto}
+  .contact-actions{display:flex;flex-direction:column;gap:14px;margin-block-start:30px}
+  .contact-actions .btn{width:100%}
+  .contact-meta{margin-block-start:26px;font-size:.95rem;color:var(--ink-soft);font-weight:300}
+  .contact-meta a{color:var(--breeze-deep);border-block-end:1px solid transparent;transition:border-color .3s}
+  .contact-meta a:hover{border-color:var(--breeze)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#c7d6da;padding-block:44px;text-align:center}
+  .foot-mark{font-family:"Reem Kufi",serif;font-size:1.6rem;color:#fff;font-weight:600}
+  .foot-mark .dot{color:var(--gold)}
+  .foot-sub{font-family:"Cormorant",serif;font-style:italic;letter-spacing:.3em;font-size:.8rem;color:#8fb0b6;text-transform:uppercase;margin-block-start:4px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-block:22px;font-size:.92rem}
+  .foot-links a{color:#b9cdd2;transition:color .3s}
+  .foot-links a:hover{color:#fff}
+  .foot-credit{margin-block-start:20px;padding-block-start:20px;border-block-start:1px solid rgba(255,255,255,.1);font-size:.9rem;color:#8fb0b6}
+
+  /* ---------- responsive up ---------- */
+  @media(min-width:720px){
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}
+    .gal-item.feat{grid-row:span 2}
+  }
+  @media(min-width:860px){
+    .nav{display:flex}
+    .header-cta{display:inline-flex}
+    .about-grid{grid-template-columns:1.05fr .95fr;gap:56px}
+    .about-grid.rev .about-media{order:-1}
+    .menu-grid{grid-template-columns:1fr 1fr;gap:40px 56px}
+    .visit-grid{grid-template-columns:1fr 1.1fr;align-items:start}
+    .contact-actions{flex-direction:row;justify-content:center}
+    .contact-actions .btn{width:auto;min-width:220px}
+    .map-wrap iframe{height:420px}
+    .gal-grid{grid-template-columns:repeat(3,1fr)}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .hero .eyebrow,.hero-title,.hero-latin,.hero-tag,.hero-slogan,.hero-cta{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="شمّة هوا — الصفحة الرئيسية">
+      <span class="mark">شمّة هوا<span class="dot">.</span></span>
+      <span class="sub">Shamet Hawa</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#about">عنّا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#gallery">المكان</a>
+      <a href="#visit">الزيارة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a href="https://wa.me/96265929029" class="btn btn-wa header-cta" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 004.99 1.27h.01c5.55 0 10.05-4.5 10.05-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.13a8.3 8.3 0 01-4.24-1.16l-.3-.18-3 .79.8-2.92-.2-.3a8.32 8.32 0 01-1.27-4.43c0-4.6 3.75-8.35 8.36-8.35 4.6 0 8.35 3.75 8.35 8.35 0 4.6-3.75 8.36-8.36 8.36z"/></svg>
+      واتساب
+    </a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<main id="top">
+<section class="hero" id="hero">
+  <div class="breeze-layer breeze-a"></div>
+  <div class="breeze-layer breeze-b"></div>
+  <div class="breeze-layer breeze-c"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Rest &amp; Café · Amman</span>
+    <h1 class="hero-title">شمّة هوا<span class="dot">.</span></h1>
+    <div class="hero-latin">Shamet Hawa</div>
+    <p class="hero-tag">نَفَسٌ من الهواء الطلق في قلب عمّان — قهوة تُحضَّر على مهل، وطاولة تحت الزهر، ووقتٌ يمشي بلا عجلة.</p>
+    <span class="hero-slogan">عنوان كل طَلعة</span>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-primary">تصفّح المنيو</a>
+      <a href="https://wa.me/96265929029" class="btn btn-ghost" target="_blank" rel="noopener">احجز طاولتك</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span>breathe</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div class="about-copy">
+        <span class="eyebrow">حكايتنا</span>
+        <div class="sec-head" style="margin-block-end:0">
+          <h2>هواءٌ نظيف،<br>ومزاجٌ هادئ.</h2>
+        </div>
+        <p>“شمّة هوا” ليست مجرد اسم — إنها الشعور الذي نُقدّمه. مقهى ومطعم في عمّان صُمّم ليكون متنفّسك بعد يوم طويل: زوايا مضاءة بضوءٍ دافئ، سقفٌ يتدلّى منه الزهر، ونسمةٌ تدخل من النوافذ الواسعة.</p>
+        <p>نحمّص القهوة المختصّة يوميًا، ونُعدّ فطورًا شاميًا أصيلًا على مهل. تعال وحدك مع كتاب، أو مع الأصدقاء حتى آخر الليل — الطاولة جاهزة، والوقت لك.</p>
+        <div class="stats">
+          <div class="stat"><b>٤.١</b><span>تقييم زوّارنا على الخريطة</span></div>
+          <div class="stat"><b>يوميًا</b><span>مفتوح ٩ ص – ١٢:٣٠ ل</span></div>
+          <div class="stat"><b>عمّان</b><span>شارع أرجان · مجمّع الكردي</span></div>
+        </div>
+      </div>
+      <figure class="about-media">
+        <img src="./assets/photo-3.jpg" width="1280" height="960" loading="lazy" alt="الجلسة الداخلية في شمّة هوا بأشجار الزهر والإضاءة الدافئة" />
+        <figcaption class="about-badge">جلسة تحت الزهر</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<svg class="breeze-rule" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 C 150 2, 300 24, 450 13 S 750 2, 900 13 1200 13 1200 13"/></svg>
+
+<!-- ===== MENU ===== -->
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our Menu</span>
+      <h2>ما يُقدَّم على مهل</h2>
+      <p>قهوة مختصّة، فطور شامي، ومشروباتٌ منعشة تُذكّرك بالهواء الطلق. الأسعار بالدينار الأردني.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-cat reveal">
+        <h3>القهوة <span class="lat">Coffee</span></h3>
+        <div class="menu-item"><span class="mi-name">قهوة عربية</span><span class="mi-price">1.500</span></div>
+        <div class="menu-item"><span class="mi-name">إسبريسو</span><span class="mi-price">1.250</span></div>
+        <div class="menu-item"><span class="mi-name">كابتشينو</span><span class="mi-price">2.000</span></div>
+        <div class="menu-item"><span class="mi-name">لاتيه إسباني</span><span class="mi-price">2.500</span>
+          <span class="mi-desc">حليب مكثّف ولمسة كراميل</span></div>
+        <div class="menu-item"><span class="mi-name">قهوة تركية</span><span class="mi-price">1.500</span></div>
+        <div class="menu-item"><span class="mi-name">قهوة مختصّة V60</span><span class="mi-price">3.000</span>
+          <span class="mi-desc">تحضير يدوي بحبّة اليوم</span></div>
+      </div>
+
+      <div class="menu-cat reveal d1">
+        <h3>مشروبات مميّزة <span class="lat">Signatures</span></h3>
+        <div class="menu-item"><span class="mi-name">نسمة هوا</span><span class="mi-price">2.500</span>
+          <span class="mi-desc">ليمون، نعناع طازج، ورذاذ صودا</span></div>
+        <div class="menu-item"><span class="mi-name">موهيتو فراولة</span><span class="mi-price">3.000</span></div>
+        <div class="menu-item"><span class="mi-name">شاي مثلّج بالخوخ</span><span class="mi-price">2.500</span></div>
+        <div class="menu-item"><span class="mi-name">ماتشا لاتيه</span><span class="mi-price">3.000</span></div>
+        <div class="menu-item"><span class="mi-name">عصائر طازجة</span><span class="mi-price">2.500</span>
+          <span class="mi-desc">برتقال · ليمون نعناع · مانجو</span></div>
+      </div>
+
+      <div class="menu-cat reveal">
+        <h3>الفطور <span class="lat">Breakfast</span></h3>
+        <div class="menu-item"><span class="mi-name">حلوم مشوي</span><span class="mi-price">3.500</span></div>
+        <div class="menu-item"><span class="mi-name">لبنة بزيت الزيتون والزعتر</span><span class="mi-price">3.000</span></div>
+        <div class="menu-item"><span class="mi-name">شكشوكة</span><span class="mi-price">4.000</span>
+          <span class="mi-desc">بيض مع صلصة الطماطم والفلفل</span></div>
+        <div class="menu-item"><span class="mi-name">فول مدمّس</span><span class="mi-price">2.500</span></div>
+        <div class="menu-item"><span class="mi-name">مناقيش جبنة</span><span class="mi-price">2.000</span></div>
+        <div class="menu-item"><span class="mi-name">طبق فطور شمّة هوا</span><span class="mi-price">6.500</span>
+          <span class="mi-desc">تشكيلة تكفي شخصين · مع القهوة</span></div>
+      </div>
+
+      <div class="menu-cat reveal d1">
+        <h3>الحلويات <span class="lat">Desserts</span></h3>
+        <div class="menu-item"><span class="mi-name">كنافة نابلسية</span><span class="mi-price">3.500</span></div>
+        <div class="menu-item"><span class="mi-name">تشيز كيك التوت</span><span class="mi-price">4.000</span></div>
+        <div class="menu-item"><span class="mi-name">براوني بالشوكولا</span><span class="mi-price">3.500</span>
+          <span class="mi-desc">يُقدَّم دافئًا مع بوظة القشطة</span></div>
+        <div class="menu-item"><span class="mi-name">بوظة بالقشطة والفستق</span><span class="mi-price">2.500</span></div>
+      </div>
+    </div>
+    <p class="menu-note reveal">* منيو تعريفي تمثيلي لأغراض العرض — الأصناف والأسعار قابلة للتحديث.</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="band gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Space</span>
+      <h2>لمحة من المكان</h2>
+      <p>من الواجهة الحجرية إلى الطاولة تحت الزهر — أجواءٌ صُنعت لتُريح العين.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-item feat tall reveal">
+        <img src="./assets/photo-1.jpg" width="1080" height="1080" loading="lazy" alt="واجهة شمّة هوا الحجرية مع اللافتة" />
+        <figcaption class="gal-cap">الواجهة · شارع أرجان</figcaption>
+      </figure>
+      <figure class="gal-item wide reveal d1">
+        <img src="./assets/photo-3.jpg" width="1280" height="960" loading="lazy" alt="الجلسة الداخلية بأشجار الزهر" />
+        <figcaption class="gal-cap">الجلسة الداخلية</figcaption>
+      </figure>
+      <figure class="gal-item wide reveal d2">
+        <img src="./assets/photo-2.jpg" width="1280" height="720" loading="lazy" alt="طبق ستيك مشوي مع الخضار والبطاطا" />
+        <figcaption class="gal-cap">من المطبخ</figcaption>
+      </figure>
+      <figure class="gal-item tall reveal d1">
+        <img src="./assets/photo-5.jpg" width="1280" height="2276" loading="lazy" alt="واجهة شمّة هوا ليلًا بالإضاءة الدافئة" />
+        <figcaption class="gal-cap">المكان ليلًا</figcaption>
+      </figure>
+      <figure class="gal-item sq reveal d2">
+        <img src="./assets/photo-4.jpg" width="1280" height="1707" loading="lazy" alt="قائمة الطعام الورقية في شمّة هوا" />
+        <figcaption class="gal-cap">المنيو على الطاولة</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT (hours + map) ===== -->
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--sage)">Hours &amp; Location</span>
+      <h2>مواعيدنا وموقعنا</h2>
+      <p>مفتوحون كل يوم من الصباح حتى منتصف الليل — تعال في أي وقت يناسب مزاجك.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="hours-card reveal">
+        <span class="hours-badge">مفتوح الآن · يوميًا</span>
+        <h3>ساعات العمل</h3>
+        <div class="hours-line"><span>السبت – الأربعاء</span><span>٩:٠٠ ص – ١٢:٣٠ ل</span></div>
+        <div class="hours-line"><span>الخميس</span><span>٩:٠٠ ص – ١:٠٠ ل</span></div>
+        <div class="hours-line"><span>الجمعة</span><span>٩:٣٠ ص – ١٢:٣٠ ل</span></div>
+        <p class="addr">
+          مجمّع الكردي، شارع أرجان ٤، عمّان، الأردن<br>
+          <span style="color:#9fb8a6">Al Kurdi Complex · Arjan St 4 · Amman</span>
+        </p>
+      </div>
+      <div>
+        <div class="map-wrap reveal d1">
+          <iframe
+            src="https://maps.google.com/maps?q=31.939203000000003,35.875688&z=17&hl=ar&output=embed"
+            title="موقع شمّة هوا على خرائط جوجل"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-actions reveal d2">
+          <a href="https://maps.google.com/?cid=6384826571896414438&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA"
+             class="btn btn-ghost" target="_blank" rel="noopener"
+             style="border-color:rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06);width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.14-7-11a7 7 0 0 1 14 0c0 4.86-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            الاتجاهات / Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Let's talk</span>
+      <h2>خُذ نَفَسًا معنا</h2>
+      <p>احجز طاولتك أو اسأل عن أي شيء — رسالة واتساب واحدة وتكون أموركم جاهزة.</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/96265929029" class="btn btn-wa" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 004.99 1.27h.01c5.55 0 10.05-4.5 10.05-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.13a8.3 8.3 0 01-4.24-1.16l-.3-.18-3 .79.8-2.92-.2-.3a8.32 8.32 0 01-1.27-4.43c0-4.6 3.75-8.35 8.36-8.35 4.6 0 8.35 3.75 8.35 8.35 0 4.6-3.75 8.36-8.36 8.36zm4.58-6.25c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.56.13-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.01-.39.11-.51.11-.11.25-.29.38-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.17-.48-.3z"/></svg>
+          راسلنا على واتساب
+        </a>
+        <a href="tel:+96265929029" class="btn btn-ghost">اتصل: ٦ ٥٩٢٩٠٢٩ ٩٦٢+</a>
+      </div>
+      <p class="contact-meta">
+        مجمّع الكردي، شارع أرجان ٤، عمّان ·
+        <a href="https://maps.google.com/?cid=6384826571896414438&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">افتح الخريطة</a>
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-mark">شمّة هوا<span class="dot">.</span></div>
+    <div class="foot-sub">Shamet Hawa · Rest &amp; Café</div>
+    <nav class="foot-links" aria-label="روابط سريعة">
+      <a href="#about">عنّا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#gallery">المكان</a>
+      <a href="#visit">الزيارة</a>
+      <a href="https://wa.me/96265929029" target="_blank" rel="noopener">واتساب</a>
+    </nav>
+    <div class="foot-credit">Demo by ARO Solutions</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById('header');
+  var onScroll = function(){
+    if(window.scrollY > 24){ header.classList.add('condensed'); }
+    else { header.classList.remove('condensed'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
